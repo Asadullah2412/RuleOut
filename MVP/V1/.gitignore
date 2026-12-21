@@ -1,0 +1,7 @@
+.env
+lala.txt
+data
+__pycache__
+.vscode
+chroma_db
+
