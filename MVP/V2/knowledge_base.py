@@ -1,13 +1,8 @@
-# knowledge base
-import logging
 import hashlib
-from pathlib import Path
-
 from docling.document_converter import DocumentConverter
 from docling.datamodel.base_models import InputFormat
 from docling.chunking import HybridChunker
 from docling_core.transforms.chunker.tokenizer.huggingface import HuggingFaceTokenizer
-
 
 from transformers import AutoTokenizer
 
@@ -16,27 +11,11 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
 
 
-# =====================================
-# CONFIGURATION
-# =====================================
-
-MD_DIR = Path("./data/extracted_md")
-DB_DIR = "./data/chroma_db"
 
 COLLECTION_NAME = "RuleOut"
-
 EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
 
 MAX_TOKENS = 512
-
-
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
-
-# =====================================
-# INITIALIZE CHUNKER
-# =====================================
 
 hf_tokenizer = AutoTokenizer.from_pretrained(
     EMBEDDING_MODEL
@@ -52,11 +31,6 @@ chunker = HybridChunker(
     merge_peers=True
 )
 
-
-# =====================================
-# INITIALIZE EMBEDDINGS
-# =====================================
-
 embeddings = HuggingFaceEmbeddings(
     model_name=EMBEDDING_MODEL,
     model_kwargs={
@@ -68,22 +42,7 @@ embeddings = HuggingFaceEmbeddings(
 )
 
 
-# =====================================
-# INITIALIZE VECTOR DATABASE
-# =====================================
-
-vector_store = Chroma(
-    collection_name=COLLECTION_NAME,
-    persist_directory=DB_DIR,
-    embedding_function=embeddings
-)
-
-
-# =====================================
-# LOAD MARKDOWN
-# =====================================
-
-def load_markdown_files():
+def load_markdown_files(MD_DIR):
 
     files = sorted(MD_DIR.rglob("*.md"))
 
@@ -104,17 +63,10 @@ def load_markdown_files():
             "text": text
         })
 
-    logger.info(
-        "Loaded %s Markdown files",
-        len(documents)
-    )
+    
 
     return documents
 
-
-# =====================================
-# CONVERT MARKDOWN TO DOCLING DOCUMENT
-# =====================================
 
 def markdown_to_docling(markdown_text):
 
@@ -128,20 +80,12 @@ def markdown_to_docling(markdown_text):
     return result.document
 
 
-# =====================================
-# CHUNK DOCUMENTS
-# =====================================
 
 def chunk_documents(documents):
 
     all_chunks = []
 
     for document in documents:
-
-        logger.info(
-            "Chunking %s",
-            document["source"]
-        )
 
         docling_document = markdown_to_docling(
             document["text"]
@@ -183,23 +127,15 @@ def chunk_documents(documents):
                 )
             )
 
-    logger.info(
-        "Generated %s chunks",
-        len(all_chunks)
-    )
-
     return all_chunks
 
 
-# =====================================
-# STORE IN CHROMA
-# =====================================
 
 
-def store_chunks(chunks, batch_size=256):
+def store_chunks(chunks,vector_store,batch_size=256):
 
     if not chunks:
-        logger.warning("No chunks to store")
+        # logger.warning("No chunks to store")
         return
 
     total = len(chunks)
@@ -217,39 +153,21 @@ def store_chunks(chunks, batch_size=256):
             documents=batch,
             ids=ids
         )
+        
 
         completed = min(start + batch_size, total)
 
-        logger.info(
-            "Stored %d / %d chunks in Chroma",
-            completed,
-            total
-        )
-
-    logger.info(
-        "Successfully stored all %d chunks!",
-        total
-    )
-
-
-# =====================================
-# MAIN PIPELINE
-# =====================================
-
-def main():
-
-    documents = load_markdown_files()
-
-    if not documents:
-        logger.warning("No Markdown files found")
-        return
-
-    chunks = chunk_documents(documents)
-
-    store_chunks(chunks)
-
-    logger.info("Knowledge base ingestion complete!")
+        # logger.info(
+        #     "Stored %d / %d chunks in Chroma",
+        #     completed,
+        #     total
+        # )
+    return completed
+    # logger.info(
+    #     "Successfully stored all %d chunks!",
+    #     total
+    # )
 
 
-if __name__ == "__main__":
-    main()
+def MD_to_VDb(input_path,output_path , vector_db):
+    pass 
