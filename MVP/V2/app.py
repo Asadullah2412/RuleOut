@@ -1,16 +1,20 @@
 import io
 from pathlib import Path
-import docx
-import pymupdf  # PyMuPDF
+from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_chroma import Chroma
+
 import streamlit as st
 import tempfile
 from extraction import convertor_text_markdown
+from knowledge_base import MD_to_VDb
+from retriever import top_retriever
 
 # ⚠️⚠️⚠️⚠️⚠️⚠️
 # create this all for each session 
 # 1. chroma db (next version should be able to save and retrive the chromadb)
 # 2. chat log
 # 3. document holder 
+EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
 
 
 if "session_dir" not in st.session_state:
@@ -29,6 +33,36 @@ uploaded_file = st.file_uploader(
 st.set_page_config(page_title="Document Uploader", page_icon="📄")
 st.title("📄 Document Uploader")
 
+CHROMA_PATH = "./chroma_db"
+
+embeddings = HuggingFaceEmbeddings(
+    model_name=EMBEDDING_MODEL,
+    model_kwargs={
+        "device": "cpu"
+    },
+    encode_kwargs={
+        "normalize_embeddings": True
+    }
+)
+
+
+
+
+@st.cache_resource
+def init_vector_db(db_path,embedddings):
+
+
+    vector_db = Chroma(
+        persist_directory=db_path,
+        embedding_function=embedddings
+    )
+    
+    return vector_db
+
+
+vector_db = init_vector_db(db_path=CHROMA_PATH,embedddings=embeddings)
+
+
 
 
 if uploaded_file is not None:
@@ -44,8 +78,9 @@ if uploaded_file is not None:
                 file=input_path,
                 output_dir=work_dir
             )
+            vector_result = MD_to_VDb(input_path=work_dir,vector_db=vector_db)
             st.session_state.current_file_key = file_key
-    result =st.session_state.extracted_text
+    # result =st.session_state.extracted_text
 
     # side bar
     with st.sidebar:
@@ -64,11 +99,22 @@ if uploaded_file is not None:
 
     
 
-    st.subheader("Result preview")
-    st.text_area("Result",result,height=300)
+    # st.subheader("Result preview")
+    # st.text_area("Result",vector_result,height=300)
 
-    if st.button("Process document"):
+    import streamlit as st
+
+    user_text = st.text_input("Enter your text", placeholder="Type something here...")
+
+    if user_text:
+        fetched_results = top_retriever(vector_db=vector_db,keywords=user_text)
+        st.write("You entered:", fetched_results)
+
+    if st.button("Retrieve documents "):
         st.write("Ready for the next step")
+        # result = MD_to_VDb(input_path=input_path,output_path=work_dir,vector_db=vector_db)
+        # st.write(result)
+        
 
 
 

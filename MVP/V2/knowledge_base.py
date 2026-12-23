@@ -8,7 +8,6 @@ from transformers import AutoTokenizer
 
 from langchain_core.documents import Document
 from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_chroma import Chroma
 
 
 
@@ -31,15 +30,15 @@ chunker = HybridChunker(
     merge_peers=True
 )
 
-embeddings = HuggingFaceEmbeddings(
-    model_name=EMBEDDING_MODEL,
-    model_kwargs={
-        "device": "cpu"
-    },
-    encode_kwargs={
-        "normalize_embeddings": True
-    }
-)
+# embeddings = HuggingFaceEmbeddings(
+#     model_name=EMBEDDING_MODEL,
+#     model_kwargs={
+#         "device": "cpu"
+#     },
+#     encode_kwargs={
+#         "normalize_embeddings": True
+#     }
+# )
 
 
 def load_markdown_files(MD_DIR):
@@ -169,5 +168,21 @@ def store_chunks(chunks,vector_store,batch_size=256):
     # )
 
 
-def MD_to_VDb(input_path,output_path , vector_db):
-    pass 
+def MD_to_VDb(input_path, vector_db):
+
+    try:
+        documents = load_markdown_files(input_path)
+
+        if not documents:
+            return "No documents found"
+
+        chunks = chunk_documents(documents=documents)
+
+        store_chunks(chunks=chunks,vector_store=vector_db)
+        return 'successfully completed'
+    except Exception as e:
+            print(f"Error {e}")
+            return f"ERROR {e}"
+    
+
+    
