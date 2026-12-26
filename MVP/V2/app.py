@@ -11,10 +11,10 @@ from retriever import top_retriever
 
 # ⚠️⚠️⚠️⚠️⚠️⚠️
 # create this all for each session 
-# 1. chroma db (next version should be able to save and retrive the chromadb)
+# 1. chroma db (next version should be able to save and retrive the chromadb) ✅
 # 2. chat log
-# 3. document holder 
-EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
+# 3. document holder  ✅
+
 
 
 if "session_dir" not in st.session_state:
@@ -22,71 +22,102 @@ if "session_dir" not in st.session_state:
 
 
 work_dir = Path(st.session_state.session_dir.name)
+with st.container(border=True):
+    st.subheader("👋 Welcome to Your Knowledge Base")
+    st.write("Upload your documents below to get started and ask questions about their content.")
+    uploaded_files = st.file_uploader(
+        "Choose files",
+        type=["pdf", "txt", "md", "docx"],
+        accept_multiple_files=True,
+        label_visibility="collapsed",
+    )
 
-# File uploader restricted to PDF and Word files
-uploaded_file = st.file_uploader(
-    "Upload a PDF or Word document", type=["pdf", "docx"]
-)
 
 
 
 st.set_page_config(page_title="Document Uploader", page_icon="📄")
 st.title("📄 Document Uploader")
 
-CHROMA_PATH = "./chroma_db"
-
-embeddings = HuggingFaceEmbeddings(
-    model_name=EMBEDDING_MODEL,
-    model_kwargs={
-        "device": "cpu"
-    },
-    encode_kwargs={
-        "normalize_embeddings": True
-    }
-)
-
-
-
-
+# CHROMA_PATH = "./chroma_db"
 @st.cache_resource
-def init_vector_db(db_path,embedddings):
+def get_embeddings():
+    EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
+    embeddings = HuggingFaceEmbeddings(
+        model_name=EMBEDDING_MODEL,
+        model_kwargs={
+            "device": "cpu"
+        },
+        encode_kwargs={
+            "normalize_embeddings": True
+        }
+    )
+    return embeddings
 
 
+
+
+@st.cache_resource(show_spinner="Upload documents to build Knowledge base")
+def init_vector_db():
+
+    db_path = Path(tempfile.gettempdir()) / "streamlit_chroma"
     vector_db = Chroma(
         persist_directory=db_path,
-        embedding_function=embedddings
+        embedding_function=get_embeddings()
     )
     
     return vector_db
 
 
-vector_db = init_vector_db(db_path=CHROMA_PATH,embedddings=embeddings)
+vector_db = init_vector_db()
 
 
 
 
-if uploaded_file is not None:
-    st.success(f"Uploaded **{uploaded_file.name}** ({uploaded_file.size} , bytes)")
+if uploaded_files is not None:
+    for file in uploaded_files:
+        file_size_mb = file.size / (1024 * 1024)
+        msg = " "
+        st.success(f"Uploaded **{file.name}** ({file_size_mb:.1f} , mb)")
+        if file_size_mb > 10:
+            msg = "File size is large will take some time 😥⌛"
+        else:
+            msg = "Quench your thirst till it process 🚰"    
 
     # extracting if new file 
-    file_key =  f"{uploaded_file.name}_{uploaded_file.size}"
-    if st.session_state.get("current_file_key") != file_key:
-        with st.spinner("Processing the Document"):
-            input_path = work_dir / Path(uploaded_file.name).name
-            input_path.write_bytes(uploaded_file.getbuffer())
-            st.session_state.extracted_text = convertor_text_markdown(
-                file=input_path,
-                output_dir=work_dir
-            )
-            vector_result = MD_to_VDb(input_path=work_dir,vector_db=vector_db)
-            st.session_state.current_file_key = file_key
-    # result =st.session_state.extracted_text
+        file_key =  f"{file.name}_{file.size}"
+        if st.session_state.get("current_file_key") != file_key:
+            with st.spinner(msg):
+                input_path = work_dir / Path(file.name).name
+                input_path.write_bytes(file.getbuffer())
+                st.session_state.extracted_text = convertor_text_markdown(
+                    file=input_path,
+                    output_dir=work_dir
+                )
+                size_KB =file.stat().st_size /1024
+                if size_KB >= 78125:
+                    st.spinner("May take some time ")
+                vector_result = MD_to_VDb(input_path=work_dir,vector_db=vector_db)
+                st.session_state.current_file_key = file_key
+        # result =st.session_state.extracted_text
 
-    # side bar
+        # side bar
     with st.sidebar:
         st.header("Active Document")
-        st.info(f"**{uploaded_file.name}**")
-        st.caption(f"Size: {uploaded_file.size / 1024:.1f} KB • Type: {uploaded_file.name.split('.')[-1].upper()}")
+        saved_files = [f for f in work_dir.iterdir() if f.is_file()]
+
+        if saved_files:
+            for file_path in saved_files:
+                size_MB =file_path.stat().st_size / (1024 *1024)
+                ext = file_path.suffix.lstrip(".").upper() or "FILE"
+                with st.container(border=True):
+                    st.markdown(f"**{file_path.name}**")
+                    st.caption(f"Size: {size_MB:.1f} MB . Type: {ext}")
+        else:
+            st.caption("No documents uploaded yet.")
+
+       
+                 
+
         
     # Download button for the extracted markdown
     # st.download_button(
