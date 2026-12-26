@@ -56,19 +56,28 @@ def get_embeddings():
 
 
 
-@st.cache_resource(show_spinner="Upload documents to build Knowledge base")
-def init_vector_db():
+# @st.cache_resource(show_spinner="Upload documents to build Knowledge base")
+# def init_vector_db():
 
-    db_path = Path(tempfile.gettempdir()) / "streamlit_chroma"
-    vector_db = Chroma(
-        persist_directory=db_path,
+#     db_path = Path(tempfile.gettempdir()) / "streamlit_chroma"
+#     vector_db = Chroma(
+#         persist_directory=db_path,
+#         embedding_function=get_embeddings()
+#     )
+    
+#     return vector_db
+
+if "chroma_dir" not in st.session_state:
+    st.session_state.chroma_dir = tempfile.TemporaryDirectory()
+    st.session_state.vector_db = Chroma(
+        persist_directory=st.session_state.chroma_dir.name,
         embedding_function=get_embeddings()
     )
-    
-    return vector_db
 
 
-vector_db = init_vector_db()
+
+vector_db = st.session_state.vector_db
+# vector_db = init_vector_db()
 
 
 
@@ -93,7 +102,7 @@ if uploaded_files is not None:
                     file=input_path,
                     output_dir=work_dir
                 )
-                size_KB =file.stat().st_size /1024
+                size_KB =file.size /1024
                 if size_KB >= 78125:
                     st.spinner("May take some time ")
                 vector_result = MD_to_VDb(input_path=work_dir,vector_db=vector_db)
