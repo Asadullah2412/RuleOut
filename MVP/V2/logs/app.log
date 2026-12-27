@@ -1,0 +1,5 @@
+2026-12-27 17:33:39,090 [INFO] sentence_transformers.base.model: Loading SentenceTransformer model from BAAI/bge-small-en-v1.5.
+2026-12-27 17:34:14,254 [INFO] root: ingestion is completed at 201199.1683384 and time taken is 6.6836 seconds
+2026-12-27 17:34:22,912 [INFO] root: Time of retrieval 0.029050300014205277 seconds
+2026-12-27 17:41:32,698 [INFO] sentence_transformers.base.model: Loading SentenceTransformer model from BAAI/bge-small-en-v1.5.
+2026-12-27 17:42:09,067 [INFO] root: ingestion is completed at 201673.9818458 and time taken is 7.4117 seconds

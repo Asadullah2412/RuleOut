@@ -9,6 +9,33 @@ from extraction import convertor_text_markdown
 from knowledge_base import MD_to_VDb
 from retriever import top_retriever
 
+import logging
+import time
+
+LOG_DIR = Path("logs")
+
+LOG_DIR.mkdir(parents=True,exist_ok=True)
+
+
+
+logging.basicConfig(
+    filename = LOG_DIR / "app.log",
+    level = logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",)
+
+docling_logger = logging.getLogger("docling")
+docling_logger.propagate = False
+docling_logger.addHandler(logging.FileHandler("logs/docling.log"))
+
+http_logger = logging.getLogger("httpx")
+http_logger.propagate = False
+http_logger.addHandler(logging.FileHandler("logs/httpx.log"))
+
+
+
+
+
+
 # ⚠️⚠️⚠️⚠️⚠️⚠️
 # create this all for each session 
 # 1. chroma db (next version should be able to save and retrive the chromadb) ✅
@@ -98,14 +125,19 @@ if uploaded_files is not None:
             with st.spinner(msg):
                 input_path = work_dir / Path(file.name).name
                 input_path.write_bytes(file.getbuffer())
+                start = time.perf_counter()
+                logging.info("document to markdown has started @ ",start)
                 st.session_state.extracted_text = convertor_text_markdown(
                     file=input_path,
                     output_dir=work_dir
                 )
+
                 size_KB =file.size /1024
                 if size_KB >= 78125:
                     st.spinner("May take some time ")
                 vector_result = MD_to_VDb(input_path=work_dir,vector_db=vector_db)
+                end = time.perf_counter()
+                logging.info(f"ingestion is completed at {end} and time taken is {end-start:.4f} seconds",)
                 st.session_state.current_file_key = file_key
         # result =st.session_state.extracted_text
 
@@ -147,7 +179,10 @@ if uploaded_files is not None:
     user_text = st.text_input("Enter your text", placeholder="Type something here...")
 
     if user_text:
+        retriever_start_time = time.perf_counter()
         fetched_results = top_retriever(vector_db=vector_db,keywords=user_text)
+        retriever_end_time = time.perf_counter()
+        logging.info(f"Time of retrieval {retriever_end_time - retriever_start_time} seconds")
         st.write("You entered:", fetched_results)
 
     if st.button("Retrieve documents "):
