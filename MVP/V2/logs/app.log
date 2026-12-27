@@ -1,5 +1,9 @@
-2026-12-27 17:33:39,090 [INFO] sentence_transformers.base.model: Loading SentenceTransformer model from BAAI/bge-small-en-v1.5.
-2026-12-27 17:34:14,254 [INFO] root: ingestion is completed at 201199.1683384 and time taken is 6.6836 seconds
-2026-12-27 17:34:22,912 [INFO] root: Time of retrieval 0.029050300014205277 seconds
-2026-12-27 17:41:32,698 [INFO] sentence_transformers.base.model: Loading SentenceTransformer model from BAAI/bge-small-en-v1.5.
-2026-12-27 17:42:09,067 [INFO] root: ingestion is completed at 201673.9818458 and time taken is 7.4117 seconds
+2026-12-27 18:01:11,638 [INFO] sentence_transformers.base.model: Loading SentenceTransformer model from BAAI/bge-small-en-v1.5.
+2026-12-27 18:01:22,107 [INFO] root: document to markdown has started 
+2026-12-27 18:01:27,177 [INFO] root: Time Taken for document to markdown is 5.0697 seconds
+2026-12-27 18:01:28,044 [INFO] root: ingestion is completed and time taken is 5.9374 seconds
+2026-12-27 18:03:04,447 [INFO] root: document to markdown has started 
+2026-12-27 18:10:09,791 [WARNING] MatchingPostProcessor: 1 of 112 pdf cells matched neither a row nor a column band of the 3x5 grid and were dropped from the table
+2026-12-27 18:14:21,679 [WARNING] MatchingPostProcessor: 279 of 279 pdf cells matched neither a row nor a column band of the 2x2 grid and were dropped from the table
+2026-12-27 18:28:22,441 [INFO] root: Time Taken for document to markdown is 1517.9941 seconds
+2026-12-27 18:30:16,823 [INFO] root: ingestion is completed and time taken is 1632.3762 seconds

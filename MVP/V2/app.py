@@ -123,21 +123,34 @@ if uploaded_files is not None:
         file_key =  f"{file.name}_{file.size}"
         if st.session_state.get("current_file_key") != file_key:
             with st.spinner(msg):
+
                 input_path = work_dir / Path(file.name).name
                 input_path.write_bytes(file.getbuffer())
-                start = time.perf_counter()
-                logging.info("document to markdown has started @ ",start)
+
+                doc_md_start = time.perf_counter() # start time for doc to MD
+                logging.info(f"document to markdown has started ")
+
+                #try catch buddy ⚠️
                 st.session_state.extracted_text = convertor_text_markdown(
                     file=input_path,
                     output_dir=work_dir
                 )
 
+                doc_md_end = time.perf_counter() # End time for doc to MD
+                time_taken_doc_md = doc_md_end - doc_md_start
+                logging.info(f"Time Taken for document to markdown is {time_taken_doc_md:.4f} seconds")
+
                 size_KB =file.size /1024
                 if size_KB >= 78125:
                     st.spinner("May take some time ")
+
+
+                start_md_VDb = time.perf_counter()
                 vector_result = MD_to_VDb(input_path=work_dir,vector_db=vector_db)
-                end = time.perf_counter()
-                logging.info(f"ingestion is completed at {end} and time taken is {end-start:.4f} seconds",)
+                end_md_VDb  = time.perf_counter()
+                logging.info(f"time taken for markdown to vector DB {end_md_VDb - start_md_VDb:.4f} seconds",)
+                logging.info(f"ingestion is completed and time taken is {end_md_VDb - doc_md_start:.4f} seconds",)
+
                 st.session_state.current_file_key = file_key
         # result =st.session_state.extracted_text
 
