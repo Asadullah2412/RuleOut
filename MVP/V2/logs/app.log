@@ -7,3 +7,98 @@
 2026-12-27 18:14:21,679 [WARNING] MatchingPostProcessor: 279 of 279 pdf cells matched neither a row nor a column band of the 2x2 grid and were dropped from the table
 2026-12-27 18:28:22,441 [INFO] root: Time Taken for document to markdown is 1517.9941 seconds
 2026-12-27 18:30:16,823 [INFO] root: ingestion is completed and time taken is 1632.3762 seconds
+2026-12-28 17:00:59,078 [INFO] sentence_transformers.base.model: Loading SentenceTransformer model from BAAI/bge-small-en-v1.5.
+2026-12-28 17:01:35,908 [INFO] root: document to markdown has started 
+2026-12-28 17:01:45,142 [INFO] root: Time Taken for document to markdown is 9.2335 seconds
+2026-12-28 17:01:45,142 [INFO] root: time taken for markdown to vector DB 0.0005 seconds
+2026-12-28 17:01:45,142 [INFO] root: ingestion is completed and time taken is 9.2342 seconds
+2026-12-28 17:28:41,675 [INFO] root: Time of retrieval 0.2751960000023246 seconds
+2026-12-28 17:29:13,563 [INFO] root: Time of retrieval 0.022949000005610287 seconds
+2026-12-28 17:32:04,293 [INFO] root: Time of retrieval 0.026737599982880056 seconds
+2026-12-28 17:32:57,653 [INFO] root: vector db initialized
+2026-12-28 17:32:57,685 [INFO] root: Time of retrieval 0.028900899982545525 seconds
+2026-12-28 17:39:13,452 [INFO] sentence_transformers.base.model: Loading SentenceTransformer model from BAAI/bge-small-en-v1.5.
+2026-12-28 17:39:19,253 [INFO] root: vector db initialized
+2026-12-28 17:39:36,930 [INFO] root: vector db initialized
+2026-12-28 17:39:36,939 [INFO] root: document to markdown has started 
+2026-12-28 17:39:44,635 [INFO] root: Time Taken for document to markdown is 7.6956 seconds
+2026-12-28 17:39:44,636 [WARNING] root:  vector result is No documents found
+2026-12-28 17:39:44,636 [INFO] root: time taken for markdown to vector DB 0.0006 seconds
+2026-12-28 17:39:44,636 [INFO] root: ingestion is completed and time taken is 7.6963 seconds
+2026-12-28 17:39:53,015 [INFO] root: vector db initialized
+2026-12-28 17:39:53,058 [INFO] root: Time of retrieval 0.04028929997002706 seconds
+2026-12-28 17:46:42,697 [INFO] root: vector db initialized
+2026-12-28 17:46:42,727 [INFO] root: Time of retrieval 0.028554499964229763 seconds
+2026-12-28 17:46:50,100 [INFO] root: vector db initialized
+2026-12-28 17:46:50,127 [INFO] root: Time of retrieval 0.024510800023563206 seconds
+2026-12-28 17:46:55,413 [INFO] root: vector db initialized
+2026-12-28 17:46:55,436 [INFO] root: Time of retrieval 0.020016799971926957 seconds
+2026-12-28 17:47:01,402 [INFO] root: vector db initialized
+2026-12-28 17:47:01,423 [INFO] root: Time of retrieval 0.018880599993281066 seconds
+2026-12-28 17:47:05,428 [INFO] root: vector db initialized
+2026-12-28 17:52:15,474 [INFO] sentence_transformers.base.model: Loading SentenceTransformer model from BAAI/bge-small-en-v1.5.
+2026-12-28 17:52:21,190 [INFO] root: vector db initialized
+2026-12-28 17:52:34,637 [INFO] root: vector db initialized
+2026-12-28 17:52:34,652 [INFO] root: document to markdown has started 
+2026-12-28 17:52:42,713 [INFO] root: Time Taken for document to markdown is 8.0615 seconds
+2026-12-28 17:52:42,714 [WARNING] root:  vector result is No documents found
+2026-12-28 17:52:42,714 [INFO] root: time taken for markdown to vector DB 0.0007 seconds
+2026-12-28 17:52:42,714 [INFO] root: ingestion is completed and time taken is 8.0623 seconds
+2026-12-28 17:53:31,645 [INFO] root: vector db initialized
+2026-12-28 17:53:40,004 [INFO] root: vector db initialized
+2026-12-28 17:53:40,046 [INFO] root: Time of retrieval 0.03905479999957606 seconds
+2026-12-28 17:53:46,931 [INFO] root: vector db initialized
+2026-12-28 17:53:46,935 [INFO] root: document to markdown has started 
+2026-12-28 17:53:50,185 [INFO] root: Time Taken for document to markdown is 3.2503 seconds
+2026-12-28 17:53:50,186 [WARNING] root:  vector result is No documents found
+2026-12-28 17:53:50,186 [INFO] root: time taken for markdown to vector DB 0.0005 seconds
+2026-12-28 17:53:50,186 [INFO] root: ingestion is completed and time taken is 3.2509 seconds
+2026-12-28 17:53:50,212 [INFO] root: Time of retrieval 0.021565900009591132 seconds
+2026-12-28 17:54:27,129 [INFO] root: vector db initialized
+2026-12-28 17:54:27,154 [INFO] root: Time of retrieval 0.02223599998978898 seconds
+2026-12-28 17:54:35,707 [INFO] root: vector db initialized
+2026-12-28 17:54:35,731 [INFO] root: Time of retrieval 0.021667999972123653 seconds
+2026-12-28 17:54:37,231 [INFO] root: vector db initialized
+2026-12-28 17:54:37,254 [INFO] root: Time of retrieval 0.020236800017300993 seconds
+2026-12-28 17:54:49,932 [INFO] root: vector db initialized
+2026-12-28 17:54:49,938 [INFO] root: document to markdown has started 
+2026-12-28 17:55:58,728 [WARNING] MatchingPostProcessor: 14 of 129 pdf cells matched neither a row nor a column band of the 5x2 grid and were dropped from the table
+2026-12-28 17:56:36,038 [WARNING] MatchingPostProcessor: 18 of 126 pdf cells matched neither a row nor a column band of the 4x2 grid and were dropped from the table
+2026-12-28 17:56:46,796 [WARNING] MatchingPostProcessor: 15 of 116 pdf cells matched neither a row nor a column band of the 5x2 grid and were dropped from the table
+2026-12-28 17:59:13,103 [INFO] sentence_transformers.base.model: Loading SentenceTransformer model from BAAI/bge-small-en-v1.5.
+2026-12-28 17:59:19,356 [INFO] root: vector db initialized
+2026-12-28 17:59:41,576 [INFO] root: vector db initialized
+2026-12-28 17:59:41,586 [INFO] root: document to markdown has started 
+2026-12-28 18:00:51,730 [WARNING] MatchingPostProcessor: 73 of 495 pdf cells matched neither a row nor a column band of the 169x2 grid and were dropped from the table
+2026-12-28 18:04:56,913 [WARNING] MatchingPostProcessor: 2 of 97 pdf cells matched neither a row nor a column band of the 3x2 grid and were dropped from the table
+2026-12-28 18:05:29,439 [WARNING] MatchingPostProcessor: 4 of 79 pdf cells matched neither a row nor a column band of the 7x2 grid and were dropped from the table
+2026-12-28 18:07:31,358 [WARNING] MatchingPostProcessor: 1 of 34 pdf cells matched neither a row nor a column band of the 5x2 grid and were dropped from the table
+2026-12-28 18:08:22,720 [WARNING] MatchingPostProcessor: 1 of 47 pdf cells matched neither a row nor a column band of the 4x3 grid and were dropped from the table
+2026-12-28 18:09:58,959 [WARNING] MatchingPostProcessor: 3 of 183 pdf cells matched neither a row nor a column band of the 6x4 grid and were dropped from the table
+2026-12-28 18:11:00,317 [WARNING] MatchingPostProcessor: 1 of 267 pdf cells matched neither a row nor a column band of the 13x3 grid and were dropped from the table
+2026-12-28 18:11:22,809 [INFO] root: Time Taken for document to markdown is 701.2228 seconds
+2026-12-28 18:13:11,609 [WARNING] root:  vector result is successfully completed
+2026-12-28 18:13:11,609 [INFO] root: time taken for markdown to vector DB 108.8001 seconds
+2026-12-28 18:13:11,609 [INFO] root: ingestion is completed and time taken is 810.0233 seconds
+2026-12-28 18:15:58,512 [INFO] root: vector db initialized
+2026-12-28 18:15:58,557 [INFO] root: Time of retrieval 0.0397258999873884 seconds
+2026-12-28 18:28:14,997 [INFO] sentence_transformers.base.model: Loading SentenceTransformer model from BAAI/bge-small-en-v1.5.
+2026-12-28 18:28:20,797 [INFO] root: vector db initialized
+2026-12-28 18:28:26,988 [INFO] root: vector db initialized
+2026-12-28 18:28:26,998 [INFO] root: document to markdown has started 
+2026-12-28 18:38:54,224 [INFO] root: Time Taken for document to markdown is 627.2254 seconds
+2026-12-28 18:40:57,087 [WARNING] root:  vector result is successfully completed
+2026-12-28 18:40:57,087 [INFO] root: time taken for markdown to vector DB 122.8634 seconds
+2026-12-28 18:40:57,087 [INFO] root: ingestion is completed and time taken is 750.0891 seconds
+2026-12-28 18:44:48,519 [INFO] root: vector db initialized
+2026-12-28 18:44:48,561 [INFO] root: vector db initialized
+2026-12-28 18:44:48,564 [INFO] root: Time of retrieval 0.03921100002480671 seconds
+2026-12-28 18:44:48,868 [INFO] root: Time of retrieval 0.021556599996984005 seconds
+2026-12-28 18:54:05,223 [INFO] sentence_transformers.base.model: Loading SentenceTransformer model from BAAI/bge-small-en-v1.5.
+2026-12-28 18:54:10,751 [INFO] root: vector db initialized
+2026-12-28 18:54:20,021 [INFO] root: vector db initialized
+2026-12-28 18:54:20,032 [INFO] root: document to markdown has started 
+2026-12-28 18:56:09,471 [INFO] root: Time Taken for document to markdown is 109.4392 seconds
+2026-12-28 18:57:40,350 [WARNING] root:  vector result is successfully completed
+2026-12-28 18:57:40,350 [INFO] root: time taken for markdown to vector DB 90.8790 seconds
+2026-12-28 18:57:40,350 [INFO] root: ingestion is completed and time taken is 200.3183 seconds

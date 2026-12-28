@@ -5,9 +5,12 @@ from docling.chunking import HybridChunker
 from docling_core.transforms.chunker.tokenizer.huggingface import HuggingFaceTokenizer
 
 from transformers import AutoTokenizer
+from pathlib import Path
 
 from langchain_core.documents import Document
 from langchain_huggingface import HuggingFaceEmbeddings
+
+
 
 
 
@@ -183,6 +186,4 @@ def MD_to_VDb(input_path, vector_db):
     except Exception as e:
             print(f"Error {e}")
             return f"ERROR {e}"
-    
-
     

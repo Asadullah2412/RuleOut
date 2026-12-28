@@ -5,7 +5,7 @@ from langchain_chroma import Chroma
 
 import streamlit as st
 import tempfile
-from extraction import convertor_text_markdown
+from extraction import convertor_text_markdown,pymupdf_to_markdown
 from knowledge_base import MD_to_VDb
 from retriever import top_retriever
 
@@ -104,6 +104,7 @@ if "chroma_dir" not in st.session_state:
 
 
 vector_db = st.session_state.vector_db
+logging.info("vector db initialized")
 # vector_db = init_vector_db()
 
 
@@ -131,9 +132,13 @@ if uploaded_files is not None:
                 logging.info(f"document to markdown has started ")
 
                 #try catch buddy ⚠️
-                st.session_state.extracted_text = convertor_text_markdown(
+                # st.session_state.extracted_text = convertor_text_markdown(
+                #     file=input_path,
+                #     output_dir=work_dir
+                # )
+                st.session_state.extracted_text = pymupdf_to_markdown(
                     file=input_path,
-                    output_dir=work_dir
+                    output_path=work_dir
                 )
 
                 doc_md_end = time.perf_counter() # End time for doc to MD
@@ -147,6 +152,7 @@ if uploaded_files is not None:
 
                 start_md_VDb = time.perf_counter()
                 vector_result = MD_to_VDb(input_path=work_dir,vector_db=vector_db)
+                logging.warning(f" vector result is {vector_result}")
                 end_md_VDb  = time.perf_counter()
                 logging.info(f"time taken for markdown to vector DB {end_md_VDb - start_md_VDb:.4f} seconds",)
                 logging.info(f"ingestion is completed and time taken is {end_md_VDb - doc_md_start:.4f} seconds",)
