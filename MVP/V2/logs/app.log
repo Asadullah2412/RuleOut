@@ -102,3 +102,48 @@
 2026-12-28 18:57:40,350 [WARNING] root:  vector result is successfully completed
 2026-12-28 18:57:40,350 [INFO] root: time taken for markdown to vector DB 90.8790 seconds
 2026-12-28 18:57:40,350 [INFO] root: ingestion is completed and time taken is 200.3183 seconds
+2026-12-29 13:06:04,107 [INFO] sentence_transformers.base.model: Loading SentenceTransformer model from BAAI/bge-small-en-v1.5.
+2026-12-29 13:06:10,081 [INFO] root: vector db initialized
+2026-12-29 13:06:23,614 [INFO] root: vector db initialized
+2026-12-29 13:06:23,616 [INFO] root: document to markdown has started 
+2026-12-29 13:07:01,079 [INFO] root: Time Taken for document to markdown is 37.4635 seconds
+2026-12-29 13:07:27,737 [WARNING] root:  vector result is successfully completed
+2026-12-29 13:07:27,738 [INFO] root: time taken for markdown to vector DB 26.6581 seconds
+2026-12-29 13:07:27,738 [INFO] root: ingestion is completed and time taken is 64.1219 seconds
+2026-12-29 13:10:32,394 [INFO] root: vector db initialized
+2026-12-29 13:10:36,270 [INFO] root: vector db initialized
+2026-12-29 13:10:58,611 [INFO] root: vector db initialized
+2026-12-29 13:10:58,613 [INFO] root: document to markdown has started 
+2026-12-29 13:11:06,620 [INFO] root: Time Taken for document to markdown is 8.0066 seconds
+2026-12-29 13:11:16,534 [INFO] root: vector db initialized
+2026-12-29 13:11:16,539 [INFO] root: document to markdown has started 
+2026-12-29 13:11:30,356 [INFO] root: Time Taken for document to markdown is 13.8171 seconds
+2026-12-29 13:12:16,393 [WARNING] root:  vector result is successfully completed
+2026-12-29 13:12:16,393 [INFO] root: time taken for markdown to vector DB 69.7730 seconds
+2026-12-29 13:12:16,394 [INFO] root: ingestion is completed and time taken is 77.7798 seconds
+2026-12-29 13:12:29,871 [INFO] root: vector db initialized
+2026-12-29 13:12:29,875 [INFO] root: document to markdown has started 
+2026-12-29 13:12:37,726 [WARNING] root:  vector result is successfully completed
+2026-12-29 13:12:37,726 [INFO] root: time taken for markdown to vector DB 67.3697 seconds
+2026-12-29 13:12:37,726 [INFO] root: ingestion is completed and time taken is 81.1870 seconds
+2026-12-29 13:12:40,816 [INFO] root: Time Taken for document to markdown is 10.9412 seconds
+2026-12-29 13:13:22,050 [WARNING] root:  vector result is successfully completed
+2026-12-29 13:13:22,050 [INFO] root: time taken for markdown to vector DB 41.2341 seconds
+2026-12-29 13:13:22,051 [INFO] root: ingestion is completed and time taken is 52.1754 seconds
+2026-12-29 13:13:45,459 [INFO] root: vector db initialized
+2026-12-29 13:13:53,561 [INFO] root: vector db initialized
+2026-12-29 13:15:56,885 [INFO] root: vector db initialized
+2026-12-29 13:16:21,857 [INFO] root: vector db initialized
+2026-12-29 13:16:28,701 [INFO] root: vector db initialized
+2026-12-29 13:17:30,361 [INFO] root: vector db initialized
+2026-12-29 13:18:56,014 [INFO] root: vector db initialized
+2026-12-29 13:18:56,022 [INFO] root: document to markdown has started 
+2026-12-29 13:19:03,598 [INFO] root: vector db initialized
+2026-12-29 13:19:18,499 [INFO] root: vector db initialized
+2026-12-29 13:19:22,709 [INFO] root: vector db initialized
+2026-12-29 13:19:22,787 [INFO] root: document to markdown has started 
+2026-12-29 13:19:28,759 [INFO] root: vector db initialized
+2026-12-29 13:23:15,293 [INFO] root: vector db initialized
+2026-12-29 13:23:15,400 [INFO] root: Time of retrieval 0.0984904000069946 seconds
+2026-12-29 13:23:16,065 [INFO] root: vector db initialized
+2026-12-29 13:23:16,170 [INFO] root: Time of retrieval 0.03230670001357794 seconds

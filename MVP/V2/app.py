@@ -8,7 +8,7 @@ import tempfile
 from extraction import convertor_text_markdown,pymupdf_to_markdown
 from knowledge_base import MD_to_VDb
 from retriever import top_retriever
-
+import fitz
 import logging
 import time
 
@@ -30,7 +30,6 @@ docling_logger.addHandler(logging.FileHandler("logs/docling.log"))
 http_logger = logging.getLogger("httpx")
 http_logger.propagate = False
 http_logger.addHandler(logging.FileHandler("logs/httpx.log"))
-
 
 
 
@@ -112,10 +111,15 @@ logging.info("vector db initialized")
 
 if uploaded_files is not None:
     for file in uploaded_files:
-        file_size_mb = file.size / (1024 * 1024)
+        # file_size_mb = file.size / (1024 * 1024)
+        with fitz.open(stream=file.getvalue(),filetype="pdf") as doc:
+            page_count = len(doc)
+
+        st.write(f"**{file.name}**: {page_count} pages")
+        
         msg = " "
-        st.success(f"Uploaded **{file.name}** ({file_size_mb:.1f} , mb)")
-        if file_size_mb > 10:
+        st.success(f"Uploaded **{file.name}** ({page_count:.1f} , mb)")
+        if page_count > 100:
             msg = "File size is large will take some time 😥⌛"
         else:
             msg = "Quench your thirst till it process 🚰"    
@@ -167,6 +171,7 @@ if uploaded_files is not None:
 
         if saved_files:
             for file_path in saved_files:
+
                 size_MB =file_path.stat().st_size / (1024 *1024)
                 ext = file_path.suffix.lstrip(".").upper() or "FILE"
                 with st.container(border=True):
@@ -178,20 +183,7 @@ if uploaded_files is not None:
        
                  
 
-        
-    # Download button for the extracted markdown
-    # st.download_button(
-    #     label="Download Markdown",
-    #     data=result,
-    #     file_name=f"{Path(uploaded_file.name).stem}.md",
-    #     mime="text/markdown",
-    #     use_container_width=True,
-    # )
-
-    
-
-    # st.subheader("Result preview")
-    # st.text_area("Result",vector_result,height=300)
+  
 
     import streamlit as st
 
@@ -206,8 +198,7 @@ if uploaded_files is not None:
 
     if st.button("Retrieve documents "):
         st.write("Ready for the next step")
-        # result = MD_to_VDb(input_path=input_path,output_path=work_dir,vector_db=vector_db)
-        # st.write(result)
+       
         
 
 
