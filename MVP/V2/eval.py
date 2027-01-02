@@ -4,7 +4,7 @@ from llm_judge import LLM_Judge
 import json
 import pandas as pd
 
-n_queries = n_random_queries(n=2)
+n_queries = n_random_queries(n=10)
 
 def json_to_dataframe(llm_responses: list) -> pd.DataFrame:
     rows = []

@@ -25,6 +25,7 @@ def top_retriever(keywords , top_k=3):
         keywords,
         k=top_k
     )
+    db.sm
 
     response = {
         "content" : {},
